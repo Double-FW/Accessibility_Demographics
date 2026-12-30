@@ -117,12 +117,20 @@ class DemographicsSyncTests(unittest.TestCase):
         for text in ['{"a":1,"a":2}', '{"a":NaN}']:
             with self.assertRaises(ValueError): exporter.strict_json(text)
 
-    def test_examples_and_duplicate_prompt_remain_distinct(self):
+    def test_examples_and_canonical_prompt_remain_distinct(self):
         self.build()
         rows=self.rows('knowledge_chunks.jsonl')
         self.assertTrue(all('synthetic' in r['record_type'] for r in rows if r['source_path'].startswith('examples/')))
         self.assertFalse(any(r['source_path']=='opportunity-research.md' for r in rows))
         self.assertTrue(any(r['source_path']=='prompts/opportunity-research.md' for r in rows))
+        docs=self.rows('documents.jsonl')
+        self.assertEqual(1,sum(r['source_path']=='prompts/opportunity-research.md' for r in docs))
+        self.assertFalse(any(r['source_path']=='opportunity-research.md' for r in docs))
+        self.assertFalse((ROOT/'opportunity-research.md').exists())
+        self.assertTrue(all(r['record_type']=='illustrative_prompt_not_executed_section' for r in rows if r['source_path']=='prompts/opportunity-research.md'))
+        cfg=common.load_config(ROOT)
+        for field in ('files','required_files','document_only_files'):
+            self.assertNotIn('opportunity-research.md',cfg[field])
 
     def test_missing_required_and_changed_licence_block(self):
         (self.repo/'AGENTS.md').unlink(); self.commit()

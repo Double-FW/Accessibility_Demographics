@@ -26,7 +26,6 @@
     "methods/combined-needs-and-reach.md",
     "methods/customer-and-lifetime-value.md",
     "methods/estimating-demographics.md",
-    "opportunity-research.md",
     "prompts/opportunity-research.md",
     "quick-guides/01-medical-and-social-models.md",
     "quick-guides/02-functional-needs-and-the-eaa.md",
@@ -70,7 +69,6 @@
     "methods/combined-needs-and-reach.md",
     "methods/customer-and-lifetime-value.md",
     "methods/estimating-demographics.md",
-    "opportunity-research.md",
     "prompts/opportunity-research.md",
     "quick-guides/01-medical-and-social-models.md",
     "quick-guides/02-functional-needs-and-the-eaa.md",
@@ -92,7 +90,6 @@
     "LICENSE"
   ],
   "document_only_files": [
-    "opportunity-research.md",
     "Apparent_Disability_Proportions_UK_Report.md",
     "evidence/double-fw-retrieval.json",
     "evidence/population-observations.json",

@@ -9,6 +9,12 @@ document_type: "guide"
 
 # Changelog
 
+## 30 December 2026 — Research prompt rationalisation
+
+- Retired the byte-identical root `opportunity-research.md` copy. The [owning research prompt](prompts/opportunity-research.md) is unchanged and is the existing route in README, agent workflow and machine index.
+- Removed the retired path from all three export lists and document classification. The current dataset export emits only the owning prompt; the former root document-only copy is not an independent record. Existing statistical source IDs, observations, record schema, dataset destination and publication permissions remain unchanged.
+- Historical copies remain available at their Git revisions. No research outcome, prompt execution or live dataset publication is claimed.
+
 ## 20 November 2026 — Word report replaced with Markdown
 
 - Replaced the root Word report with `Apparent_Disability_Proportions_UK_Report.md`, using the existing supplied transcription after comparison with the Word source.

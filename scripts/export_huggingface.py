@@ -157,7 +157,7 @@ def build(root, output):
         kind = ('supplied_unvalidated_background_report_with_review' if path == SUPPLIED else
                 'structured_reference_document' if path.endswith('.json') else
                 'synthetic_worked_examples_not_customer_evidence' if path.startswith('examples/') else
-                'illustrative_prompt_not_executed' if path in ('opportunity-research.md', 'prompts/opportunity-research.md') else
+                'illustrative_prompt_not_executed' if path == 'prompts/opportunity-research.md' else
                 'unfilled_planning_template' if path.startswith('templates/') else
                 'source_validation_record_not_fresh_audit' if path == 'VALIDATION.md' else
                 'advisory_agent_guidance' if path == 'AGENTS.md' else
